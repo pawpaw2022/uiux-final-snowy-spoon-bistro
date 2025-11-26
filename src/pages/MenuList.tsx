@@ -57,19 +57,8 @@ export default function MenuList() {
           <p className="text-christmas-cream/70">{category.description}</p>
         </div>
 
-        {/* Search and Filter */}
+        {/* Search and Filter - v1: Search moved to bottom, less prominent */}
         <div className="mb-8 space-y-4">
-          <div className="relative max-w-md mx-auto">
-            <input
-              type="text"
-              placeholder="Search in this category..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pl-12 rounded-full bg-christmas-darkGreen/50 border-2 border-christmas-gold/30 text-christmas-cream placeholder-christmas-cream/50 focus:border-christmas-gold focus:outline-none transition-colors"
-            />
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl">🔍</span>
-          </div>
-
           <div className="flex flex-wrap gap-2 justify-center">
             <button
               onClick={() => setActiveTag(null)}
@@ -94,6 +83,18 @@ export default function MenuList() {
                 {tag}
               </button>
             ))}
+          </div>
+          
+          {/* v1: Search bar at bottom, smaller and less prominent */}
+          <div className="relative max-w-xs mx-auto mt-4">
+            <input
+              type="text"
+              placeholder="Search..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full px-4 py-2 pl-10 rounded-full bg-christmas-darkGreen/50 border border-christmas-gold/30 text-christmas-cream placeholder-christmas-cream/50 focus:border-christmas-gold focus:outline-none transition-colors text-sm"
+            />
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-lg">🔍</span>
           </div>
         </div>
 

@@ -179,8 +179,8 @@ export default function AiMealElf() {
               >
                 {loading ? (
                   <>
-                    <span className="animate-spin">❄️</span>
-                    Meal Elf is thinking...
+                    <span>⏳</span>
+                    Loading...
                   </>
                 ) : (
                   <>
@@ -196,21 +196,10 @@ export default function AiMealElf() {
           <div>
             {loading && (
               <div className="bg-christmas-darkGreen/50 rounded-3xl p-8 border-2 border-christmas-gold/30 text-center">
-                <div className="text-6xl mb-4 animate-bounce">🎅</div>
+                {/* v1: Simple loading state without animations */}
                 <p className="text-christmas-cream text-lg">
-                  The Meal Elf is checking Santa's recipe book...
+                  Loading...
                 </p>
-                <div className="flex justify-center gap-2 mt-4">
-                  {[...Array(5)].map((_, i) => (
-                    <span
-                      key={i}
-                      className="text-2xl animate-bounce"
-                      style={{ animationDelay: `${i * 0.1}s` }}
-                    >
-                      ❄️
-                    </span>
-                  ))}
-                </div>
               </div>
             )}
 

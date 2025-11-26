@@ -58,11 +58,7 @@ export default function Header() {
                 >
                   <span>🛒</span>
                   <span className="hidden sm:inline">Cart</span>
-                  {cartCount > 0 && (
-                    <span className="absolute -top-2 -right-2 bg-christmas-gold text-christmas-darkGreen w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold animate-bounce">
-                      {cartCount}
-                    </span>
-                  )}
+                  {/* v1: No animated badge - cart icon only */}
                 </Link>
               </>
             )}

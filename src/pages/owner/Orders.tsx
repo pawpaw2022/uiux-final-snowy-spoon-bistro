@@ -200,7 +200,7 @@ export default function OwnerOrders() {
                     </div>
                   </div>
 
-                  {/* Status Update */}
+                  {/* Status Update - v1: Only dropdown, no quick buttons */}
                   <div>
                     <p className="text-christmas-cream/60 text-sm mb-2">Update Status</p>
                     <select
@@ -221,31 +221,6 @@ export default function OwnerOrders() {
                       ))}
                     </select>
                   </div>
-
-                  {/* Quick Status Buttons */}
-                  {selectedOrder.status !== 'delivered' && (
-                    <div className="grid grid-cols-2 gap-2">
-                      {statusOptions
-                        .slice(statusOptions.findIndex(s => s.value === selectedOrder.status) + 1)
-                        .slice(0, 2)
-                        .map((option) => (
-                          <button
-                            key={option.value}
-                            onClick={() => {
-                              updateOrderStatus(selectedOrder.id, option.value);
-                              setSelectedOrder({
-                                ...selectedOrder,
-                                status: option.value,
-                              });
-                            }}
-                            className="px-3 py-2 rounded-xl bg-christmas-green/50 hover:bg-christmas-green text-christmas-cream text-sm font-medium transition-all flex items-center justify-center gap-1"
-                          >
-                            <span>{option.icon}</span>
-                            {option.label}
-                          </button>
-                        ))}
-                    </div>
-                  )}
                 </div>
               </div>
             ) : (
