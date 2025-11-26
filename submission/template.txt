@@ -1,0 +1,236 @@
+Final Submission Writeup – Section Breakdown (What to Include)
+1. Project Overview
+
+Project name + short description
+
+What problem the app solves (e.g., unfair pay-to-play delivery platforms)
+
+Target users (restaurant owners + customers)
+
+What the final product is (Christmas-themed direct-ordering web app)
+
+High-level goals of the project
+
+Summary of the two AI features built
+
+2. User Research
+
+Overview of your research method
+
+3 interviews
+
+Who you interviewed (owner, manager, customer)
+
+Key insights from interviews
+
+Shared pain points
+
+Shared motivations and needs
+
+Direct quotes (optional)
+
+What you learned that shaped your design
+
+3. Persona(s)
+
+Persona name
+
+Age, occupation, background
+
+Goals
+
+Frustrations
+
+Behaviors
+
+Short bio (3–5 sentences)
+
+Optional second persona (customer)
+
+4. Problem Statement
+
+1–2 sentences summarizing the core problem your app solves
+
+Why the problem matters
+
+Which users are most affected
+
+What the ideal future state would look like
+
+5. Design Goals
+
+4–6 goals that guided your design
+
+Examples:
+
+Reduce ordering friction
+
+Provide festive, immersive Christmas theme
+
+Enable owners to manage menu easily
+
+Add meaningful AI-enhanced experience
+
+Improve visibility and fairness for small restaurants
+
+6. Information Architecture (IA) / Screen Map
+
+Diagram or list of the 12 screens
+
+How pages connect
+
+Customer flow (from home → menu → detail → cart → checkout → tracking)
+
+Owner flow (dashboard → orders → menu edit → AI assistant)
+
+Where AI is integrated
+
+7. UI Style Guide / Visual System
+
+Holiday/Christmas theme explanation
+
+Color palette (HEX values)
+
+Typography choices
+
+Iconography style
+
+Card layout style
+
+Component styles (buttons, inputs, nav bars)
+
+Why this theme supports your user goals
+
+8. Detailed Screen Descriptions (12 screens)
+
+For each screen, include:
+
+Purpose
+
+Main content
+
+Core functions / interactions
+
+Key UI elements
+
+Important states (loading, empty, success)
+
+How it matches the Christmas theme
+
+How it aligns with user needs
+
+Screens include:
+
+Home
+
+Menu Categories
+
+Menu List
+
+Dish Details
+
+Cart
+
+Checkout
+
+Order Confirmation / Tracking
+
+Order History
+
+AI Meal Recommender
+
+Owner Dashboard
+
+Owner Orders
+
+Owner Menu + AI Copy Assistant
+
+9. AI Feature Explanation
+
+For each AI feature:
+
+Customer AI Meal Recommender
+
+What inputs it takes
+
+How it generates recommendations
+
+How it improves the user journey
+
+Where it’s activated in the UI
+
+Example prompts (optional)
+
+Owner AI Menu Copy Assistant
+
+What inputs it takes
+
+How it rewrites/improves descriptions
+
+How the owner uses the generated content
+
+Value to the small business owner
+
+10. Technical Architecture / Implementation Notes
+
+Tech stack used (Vite + React + TS + Tailwind)
+
+Routing structure
+
+State management (cart, orders, menu)
+
+Data handling approach (mock data vs API simulation)
+
+How AI requests are handled (mock or real)
+
+Component organization
+
+File structure (optional)
+
+11. Accessibility Considerations
+
+Color contrast choices
+
+Font sizes and spacing
+
+Keyboard navigation
+
+ARIA labels for icons
+
+Error message clarity
+
+Form validation indicators
+
+12. Usability Testing & Iterations
+
+What you tested (3–5 small tasks)
+
+Who you tested with
+
+Problems observed
+
+How you improved or changed the design
+
+Before/after examples (optional)
+
+13. Reflection
+
+What you learned about UI/UX design
+
+What you learned about integrating AI
+
+What was challenging (12 screens, state management, consistency)
+
+What surprised you
+
+What you would do differently next time
+
+14. Future Work
+
+Planned improvements
+
+Features you'd build with more time (payment, GPS tracking, multi-restaurant network)
+
+Scalability ideas
+
+Future AI capabilities

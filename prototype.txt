@@ -1,0 +1,680 @@
+This is the final project of a UI/UX + AI-powered web app:
+“Snowy Spoon: Christmas-Themed Direct Ordering App for Small Restaurants”
+
+The goal is to design and implement a Christmas-themed, web-based ordering experience for a small, family-owned restaurant that wants to escape pay-to-play delivery platforms (like DoorDash) and own its customer relationship. The app serves two main user groups:
+
+Customers who want an easy, festive, and friendly way to order food directly
+
+Restaurant Owner/Manager who needs a simple dashboard and AI assistance for menu text and promotions
+
+The prototype will be built using Vite + React + TypeScript + TailwindCSS, with mocked data + AI calls (you can wire those to a real API later). It will include 12 robust screens, stateful flows (cart, orders, owner tools), and two AI features:
+
+Customer-facing: “AI Meal Elf” recommender
+
+Owner-facing: “AI Menu Copy Assistant”
+
+🎯 Personas
+Persona 1 – Restaurant Owner: Wei Zhang
+
+Age: 46
+
+Role: Owner & Head Chef of “Snowy Spoon Bistro” (small Asian fusion restaurant)
+
+Location: Chicago
+
+Goals:
+
+Increase direct orders without high platform commissions
+
+Have a simple interface to manage menu & see orders in real time
+
+Present a professional, festive brand during holiday season
+
+Frustrations:
+
+Feels buried on DoorDash unless he pays for boosts
+
+Hard to update menu and promotions quickly
+
+No direct communication with loyal customers
+
+Persona 2 – Customer: Emily Chen
+
+Age: 25
+
+Occupation: Grad student
+
+Location: Chicago
+
+Behavior:
+
+Orders delivery 3–4 times a week
+
+Loves seasonal/holiday vibes and limited-time menus
+
+Wants quick, mobile-friendly ordering
+
+Goals:
+
+Discover local spots easily
+
+Order “comfort food” for herself and friends, especially in winter/Christmas
+
+Get simple recommendations when she doesn’t know what to eat
+
+Frustrations:
+
+Too many choices in large apps
+
+Hidden fees and confusing delivery times
+
+🛠 Tech + Structure
+
+Frontend: Vite + React + TypeScript
+
+Styling: TailwindCSS (Christmas design system: reds, greens, gold, snow-textures)
+
+State: React Context or simple store (cart, user, orders, menu, owner session)
+
+AI Integration (conceptual for prototype):
+
+useAiMealElf() – wraps a call to a generative model with menu context
+
+useAiMenuCopyAssistant() – wraps a call for generating dish descriptions/promos
+
+Backend can be mocked with:
+
+Static JSON data for menu
+
+In-memory state for orders
+
+Fake delay for AI responses (simulate loading states)
+
+📚 Screen-by-Screen Implementation Plan (12 Pages)
+1. Customer Home / Christmas Landing Page
+
+Route: /
+
+Purpose:
+First entry point for customers. Sets the Christmas mood, explains the restaurant, and funnels users into ordering.
+
+Content & Layout:
+
+Christmas header bar:
+
+Left: restaurant logo wrapped in a Christmas wreath
+
+Center: “Snowy Spoon Bistro” + status tag (Open • 20–30 min delivery)
+
+Right: small icon to switch language (EN / 中文) or to profile
+
+Hero banner:
+
+Full-width image: cozy winter table, steaming dishes, fairy lights
+
+Overlaid text: “Warm Christmas Comfort Food, Delivered”
+
+Primary CTA button: “Start Ordering”
+
+Secondary CTA: “View Christmas Specials”
+
+Section: Today’s Specials (Christmas Edition)
+
+Horizontal scroll of 3–5 cards (e.g., “Santa’s Spicy Ramen”, “Gingerbread Milk Tea”)
+
+Each card: image, short label, price, “Add to Cart” mini button
+
+Section: Why Order Direct?
+
+Short bullets explaining: lower fees, support local, fresher
+
+Footer: quick links to Menu, About, Contact
+
+Interactions / State:
+
+Clicking Start Ordering → go to Menu Categories page
+
+“Add to Cart” uses global cart context
+
+Track if user is new/returning (optional: simple localStorage flag to show welcome message once)
+
+Christmas Theme:
+
+Background: soft gradient (deep green → deep red) with subtle snowflake patterns
+
+Buttons: rounded, red/green with gold hover glow
+
+Icons: gift, snowflake, Santa hat touches
+
+2. Menu Categories Page
+
+Route: /menu
+
+Purpose:
+Let users quickly explore the menu via Christmas-themed categories.
+
+Content & Layout:
+
+Title: “Choose Your Feast” with small snow animation
+
+Category grid:
+
+Cards like:
+
+“Warm Bowls” (red bowl icon with scarf)
+
+“Shareable Platters” (plate with holly)
+
+“Comfort Drinks” (mug with candy cane)
+
+“Desserts & Treats” (gingerbread cookie)
+
+Each card includes:
+
+Icon + name
+
+Short description (1 line)
+
+Tap area for navigation
+
+Interactions / State:
+
+Clicking a category sends user to /menu/:categoryId
+
+Preserve previously selected category (highlight when returning)
+
+Christmas Theme:
+
+Category cards like “gift boxes” with ribbons
+
+Hover effect like a small sparkle or bouncy animation
+
+3. Menu List Page (by Category)
+
+Route: /menu/:categoryId
+
+Purpose:
+Show dishes within a category with quick add-to-cart.
+
+Content & Layout:
+
+Top: breadcrumb (“Home > Menu > Warm Bowls”) + small Santa sleigh icon
+
+Filter/Search row (optional):
+
+Search input: “Search in this category”
+
+Small tags: Spicy, Vegetarian, New
+
+Dish list (vertical):
+
+Each dish row:
+
+Left: small image with subtle rounded frame & a holly overlay
+
+Middle:
+
+Dish name
+
+1–2 line description
+
+Badge (e.g., “Limited Christmas Special”)
+
+Right:
+
+Price
+
+“+” button for quick add
+
+Interactions / State:
+
+Clicking dish image/name → Dish Detail page /dish/:dishId
+
+Clicking “+” → add 1 item to cart, show toast like “Added Santa’s Spicy Ramen 🎄”
+
+Filters update visible dishes (simple front-end filtering)
+
+Christmas Theme:
+
+Snowy section dividers
+
+Little star icons next to “specials”
+
+4. Dish Detail Page
+
+Route: /dish/:dishId
+
+Purpose:
+Let users see detailed info, adjust quantity, and check allergy info.
+
+Content & Layout:
+
+Large dish photo in a rounded rectangle with soft drop shadow
+
+Name, price, tags (e.g., Spicy, Gluten-Free)
+
+Detailed description: highlight warmth, holiday tone
+
+Section: “Perfect for a cozy winter night” (mini marketing text)
+
+Options:
+
+Size (Regular / Large)
+
+Spiciness (Mild / Medium / Spicy)
+
+Quantity selector (– / +)
+
+Button: “Add to Cart” (full-width, red with white text)
+
+Section: “Pairs well with…” (recommended side or drink – static for now)
+
+Interactions / State:
+
+Use dishId to fetch dish from menu data
+
+Changing size/spiciness affects price if needed
+
+“Add to Cart” adds an item with configuration (size, spice) into cart state
+
+Back button returns to previous category list
+
+Christmas Theme:
+
+Use snow-globe-style frame around the main image
+
+Decorative icons like tiny ornaments around the detail area
+
+5. Cart Page
+
+Route: /cart
+
+Purpose:
+Preview current order and make adjustments before checkout.
+
+Content & Layout:
+
+Title: “Your Christmas Basket”
+
+Line items:
+
+Dish name, variant (size/spice)
+
+Quantity selector inline
+
+Price per item + subtotal
+
+Remove (trash or tiny snowman icon)
+
+Summary section (sticky at bottom on mobile):
+
+Subtotal
+
+Delivery fee (flat or mock)
+
+Estimated total
+
+Button: “Proceed to Checkout”
+
+Note section: “Gift message / special instructions”
+
+Interactions / State:
+
+Quantity changes update totals in real time
+
+Removing items updates cart state
+
+If cart empty → show illustration (empty stocking) + “Add dishes” button
+
+Click “Proceed to Checkout” → /checkout
+
+Christmas Theme:
+
+Background like a wooden table with tinsel edges
+
+Animated snow when the total updates (optional microinteraction)
+
+6. Checkout Page
+
+Route: /checkout
+
+Purpose:
+Collect customer info and finalize order.
+
+Content & Layout:
+
+Form fields:
+
+Name
+
+Phone number
+
+Delivery address
+
+“Delivery time” (ASAP / Schedule time picker)
+
+“Gift / note” textarea (e.g., “Merry Christmas, please include extra napkins”)
+
+Right/Bottom panel: Order summary
+
+Short list of items
+
+Total cost
+
+Estimate: “Delivery in 25–35 minutes”
+
+Payment method (simplified for prototype):
+
+Radio: “Pay at door” / “Credit card (mock)”
+
+Button: “Place Order” (green, high emphasis)
+
+Interactions / State:
+
+Validate required fields (highlight missing)
+
+When “Place Order” clicked:
+
+Create order object (ID, items, user info, status: placed)
+
+Save to orders store
+
+Clear cart
+
+Navigate to /order/:orderId/confirmation
+
+Christmas Theme:
+
+Subtle bell icon next to “Place Order”
+
+Show decorative border like Christmas lights around the summary
+
+7. Order Confirmation & Tracking Page
+
+Route: /order/:orderId/confirmation
+
+Purpose:
+Reassure user, show status, and Christmas-themed tracking.
+
+Content & Layout:
+
+Message: “Thank you, Emily! Your Christmas feast is on its way 🎄”
+
+Big order ID and status timeline:
+
+Steps: Order Received → Cooking → Packed → On the Sleigh → Delivered
+
+Est. delivery time countdown (optionally static for prototype)
+
+Recap:
+
+Delivery address
+
+Items ordered
+
+Total price
+
+Interactions / State:
+
+Load order from orders store by orderId
+
+For prototype: simulate status update with either:
+
+a “Refresh status” button, or
+
+timed changes with setTimeout (optional)
+
+Link to /orders (order history)
+
+Christmas Theme:
+
+Tracking represented as Santa’s sleigh moving along a snowy line
+
+Each status icon is something festive (chef hat, gift box, sleigh, chimney)
+
+8. Order History Page
+
+Route: /orders
+
+Purpose:
+Let returning customers see and re-order past orders.
+
+Content & Layout:
+
+Title: “Your Past Feasts”
+
+List of orders:
+
+Each card: date, time, total, status badge, 2–3 dish names as preview
+
+Buttons:
+
+“View Details”
+
+“Reorder This”
+
+Empty state: “No orders yet — start your first Snowy Spoon Christmas feast!”
+
+Interactions / State:
+
+Data from orders store
+
+“Reorder This”:
+
+Copy items of that order into cart state
+
+Navigate to /cart
+
+“View Details”:
+
+Either go to /order/:orderId/confirmation or open a modal
+
+Christmas Theme:
+
+Use small calendar icons with wreaths
+
+Show snowflakes next to completed orders (“Delivered – Enjoyed ❄️”)
+
+9. AI Meal Elf – Customer Recommender Page
+
+Route: /ai-meal-elf or as a modal from Menu
+
+Purpose:
+Use generative AI to recommend dishes based on preference and context.
+
+Content & Layout:
+
+Title: “Ask the Christmas Meal Elf 🎅”
+
+Short description: “Tell our AI elf what you’re craving, and it will suggest a personalized festive meal from our menu.”
+
+Input form:
+
+“How many people are eating?” (1–6)
+
+“Budget per person” (slider or select: $10, $15, $20+)
+
+“Spice level” (None / Mild / Medium / Spicy)
+
+“Dietary preferences” (checkboxes: Vegetarian, No pork, etc.)
+
+“Anything else you’re in the mood for?” (free text)
+
+Button: “Summon Recommendation”
+
+AI Logic (conceptually):
+
+On click:
+
+Build a prompt using user answers + available menu items
+
+Call useAiMealElf hook (mocked or real)
+
+Show loading state: “Meal Elf is thinking…” with animated elf
+
+Output display:
+
+Card: “Recommended Combo for 2 People”
+
+List of dishes, each with short AI-generated mini-description
+
+Total approx cost
+
+Button: “Add All to Cart”
+
+Optional alternative suggestion section: “If you like something lighter…”
+
+Christmas Theme:
+
+Elf illustration, snow animation while loading
+
+Background like Santa’s workshop with recipe scrolls
+
+10. Owner Dashboard Home Page
+
+Route: /owner
+
+Purpose:
+Entry for restaurant owner to manage essentials.
+
+Content & Layout:
+
+Owner login simulation (simple switch or “Enter as Owner” from footer)
+
+Dashboard layout:
+
+Left sidebar:
+
+“Overview”
+
+“Orders”
+
+“Menu & AI Copy”
+
+Main content:
+
+KPI cards:
+
+Orders today
+
+Revenue today (mock)
+
+Most popular dish today
+
+List of latest orders with status and quick actions
+
+Interactions / State:
+
+Mock auth flag: isOwner = true
+
+Cards pull from orders store; aggregated values computed client-side
+
+Clicking an order row → /owner/orders
+
+Christmas Theme:
+
+Use more “management” look but still with Christmas touches:
+
+KPI cards with subtle snow edges
+
+Small Christmas tree icon next to revenue
+
+11. Owner Orders Management Page
+
+Route: /owner/orders
+
+Purpose:
+Let owner view and update order statuses in real time.
+
+Content & Layout:
+
+Table or list of orders:
+
+Columns: Order ID, customer name, address (short), total, status, time since placed
+
+Status badge: dropdown or segmented control:
+
+Received, Cooking, Packed, On the Sleigh, Delivered
+
+Click on a row to open side panel or modal:
+
+Full order details (items, notes, gift message)
+
+Interactions / State:
+
+Changing status updates order in store and would reflect on customer tracking view
+
+Filter buttons for All / Active / Completed
+
+Sorting by time or status
+
+Christmas Theme:
+
+Status icons: each phase uses a small festive symbol (e.g., “On the Sleigh” uses a sleigh icon)
+
+Highlight urgent orders with a red ribbon marker
+
+12. Owner Menu & AI Copy Assistant Page
+
+Route: /owner/menu
+
+Purpose:
+Allow owner to edit menu items and use AI to improve dish descriptions / promotions.
+
+Content & Layout:
+
+Menu list:
+
+Each row: dish name, category, price, availability toggle
+
+“Edit” button → opens inline form or modal
+
+Edit modal for a dish:
+
+Fields: Name, price, category, description, tags
+
+Toggle: “Marked as Christmas special?”
+
+AI Copy Assistant section:
+
+When editing a dish:
+
+Show textarea with current description
+
+Dropdown: “What would you like AI to do?”
+
+Make it more appealing but simple
+
+Add a Christmas/winter vibe
+
+Translate to English/Chinese
+
+Button: “Generate New Description with AI”
+
+AI Logic (conceptually):
+
+On click:
+
+Build prompt with current dish info and selected AI option
+
+Call useAiMenuCopyAssistant
+
+Show loading: “Little AI elves are rewriting your menu…”
+
+Display AI suggestion in a separate box:
+
+Buttons: “Replace current description” / “Keep original”
+
+Interactions / State:
+
+Updating description updates menu store
+
+Availability toggle can hide/show certain dishes in customer menu
+
+“Save changes” button to confirm edits
+
+Christmas Theme:
+
+AI area styled like Santa’s writing desk with parchment background
+
+Icons of quill, scroll, and candle
